@@ -113,6 +113,7 @@
     "Layout",
     "Live",
     "London",
+    "Look",
     "Los Angeles",
     "MIL",
     "MINI",
@@ -140,6 +141,7 @@
     "Oldies",
     "OpenStreetMap + optional Google Maps Places",
     "Operator",
+    "Overlay",
     "PAUSE",
     "PLAY",
     "POS: LIVE",
@@ -244,7 +246,13 @@
     "▲ {frp} MW",
     "ICAO: {id}",
     "MMSI: {id}",
-    "NORAD: {id}"
+    "NORAD: {id}",
+    "COMMUNITY",
+    "Regional",
+    "OPT-IN",
+    "{minutes} min",
+    "1 min/s",
+    "Status"
   ],
   "es": [
     "1 min/s",
@@ -286,6 +294,7 @@
     "FOV {value}°",
     "FT",
     "Folk",
+    "Funicular",
     "Funk",
     "GEO",
     "GOOGLE STREET VIEW",
@@ -377,6 +386,7 @@
     "mph",
     "nominal",
     "panel",
+    "panel|VISUAL",
     "view band|GLOBAL",
     "voice|ERROR",
     "{hours} h",
@@ -404,7 +414,10 @@
     "iNaturalist",
     "ICAO: {id}",
     "MMSI: {id}",
-    "NORAD: {id}"
+    "NORAD: {id}",
+    "Regional",
+    "{datasets} · {tiles} · {packs}",
+    "VIRTUAL"
   ],
   "fr": [
     "1 min/s",
@@ -493,6 +506,7 @@
     "MINI",
     "MISSION",
     "MM",
+    "Monorail",
     "MSG/S",
     "Metal",
     "Minimal",
@@ -563,6 +577,7 @@
     "TAGS · {tags}",
     "TEMP",
     "TLE",
+    "Trolleybus",
     "TYPE",
     "Tallinn",
     "Techno",
@@ -619,7 +634,14 @@
     "≥ {value} MW",
     "▲ {frp} MW",
     "SATELLITE",
-    "Photo © {photographer}"
+    "Photo © {photographer}",
+    "Photo · {licence}",
+    "PACK",
+    "{count} packs",
+    "Orthophoto",
+    "Oblique",
+    "Type",
+    "{range} NM"
   ],
   "it": [
     "1 min/s",
@@ -714,6 +736,7 @@
     "ON",
     "ON/OFF",
     "Oldies",
+    "Overlay",
     "PAYLOAD",
     "PLAY",
     "POS: LIVE",
@@ -822,7 +845,10 @@
     "SATELLITE",
     "ICAO: {id}",
     "MMSI: {id}",
-    "NORAD: {id}"
+    "NORAD: {id}",
+    "DATASET",
+    "{count} datasets",
+    "ZOOM"
   ],
   "ja": [
     "1090 MHz",
@@ -932,6 +958,7 @@
     "FOV {value}°",
     "FT",
     "Folk",
+    "Funicular",
     "Funk",
     "GEO",
     "GOOGLE STREET VIEW",
@@ -1025,6 +1052,7 @@
     "mini",
     "mph",
     "nominal",
+    "panel|VISUAL",
     "via {source}",
     "view band|GLOBAL",
     "{hours} h",
@@ -1049,7 +1077,9 @@
     "iNaturalist",
     "ICAO: {id}",
     "MMSI: {id}",
-    "NORAD: {id}"
+    "NORAD: {id}",
+    "Regional",
+    "VIRTUAL"
   ],
   "ru": [
     "1900–1945",
@@ -1085,7 +1115,8 @@
     "{division}, {country}",
     "ICAO: {id}",
     "MMSI: {id}",
-    "NORAD: {id}"
+    "NORAD: {id}",
+    "{datasets} · {tiles} · {packs}"
   ],
   "sv": [
     "STATION",
@@ -1245,7 +1276,8 @@
     "Period",
     "ICAO: {id}",
     "NORAD: {id}",
-    "MMSI: {id}"
+    "MMSI: {id}",
+    "Status"
   ],
   "uk": [
     "1900–1945",

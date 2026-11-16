@@ -142,6 +142,13 @@ export const DATA_CREDITS = [
       '· each photo is © its photographer, credited beside it',
   },
   {
+    key: 'openvesselphotos',
+    html:
+      'Vessel photos: ' +
+      '<a href="https://openvesselphotos.org" target="_blank" rel="noopener">Open Vessel Photos</a> ' +
+      "· each photo keeps its author's open licence, credited beside it",
+  },
+  {
     key: 'aisstream',
     html:
       'Live vessels (AIS): ' +
@@ -691,6 +698,15 @@ export const NATURAL_EARTH_CREDIT = {
   html:
     'Country, state/province and physical region boundaries from ' +
     '<a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (public domain)',
+};
+
+/** Registered when a name from the bundled Wikidata places packs is first
+ * shown (CC0 — no attribution required; credited as a courtesy). */
+export const WIKIDATA_PLACES_CREDIT = {
+  key: 'wikidata-places',
+  html:
+    'City, town and village names from ' +
+    '<a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0)',
 };
 
 /** Registered when the first bundled US county or place outline resolves
