@@ -127,6 +127,43 @@ function decodeEntities(input) {
 }
 
 /**
+ * 返回标签外文本片段。
+ *
+ * 不能用 /<[^>]*>/ 之类正则直接剥标签：Vue 动态属性里合法的比较运算
+ * （例如 :class="{ merged: tick.count > 1, travelled: tick.x <= limit }"）
+ * 含 > / <，会被误判成标签边界，进而把 JS 碎片当成可见文案。
+ * 这里用最小的引号状态机：只有引号外的 > 才结束标签。
+ */
+function collectTextFragments(html) {
+  const fragments = [];
+  let text = '';
+  let inTag = false;
+  let quote = null;
+  const flush = () => {
+    if (text) fragments.push(text);
+    text = '';
+  };
+  for (const ch of html) {
+    if (inTag) {
+      if (quote) {
+        if (ch === quote) quote = null;
+      } else if (ch === '"' || ch === "'") {
+        quote = ch;
+      } else if (ch === '>') {
+        inTag = false;
+      }
+    } else if (ch === '<') {
+      flush();
+      inTag = true;
+    } else {
+      text += ch;
+    }
+  }
+  flush();
+  return fragments;
+}
+
+/**
  * 只保留"值得翻译"的文案：含英文单词、非纯数据、非中文。
  *
  * 单词标签（Draw / Shape / Clear / Snow）同样必须覆盖——它们是按钮上的可见文案，
@@ -160,7 +197,7 @@ function isTranslatable(raw) {
  * 来源 = index.html + src/ui/**\/*.vue 的 `<template>` 块。
  * 只抓**原始字面量残留**，三种 Vue 形态必须剔除：
  *   1. `{{ ... }}` 插值（含 t() 串）——整体抹掉，归上游 i18n 门槛管；
- *   2. `:title="..."` 等动态绑定——属性正则用 (?<!:) 排除，只抓静态属性；
+ *   2. `:title="..."` 等动态绑定——属性正则只接受完整静态属性名；
  *   3. script/style/注释（不参与渲染）。
  * 另须剔除 Material Symbols 图标连字（<span class="... material-symbols-outlined">draw</span>）：
  * 那是字体连字码点，译了就渲染成方框，绝不能进词典/门槛。
@@ -168,7 +205,7 @@ function isTranslatable(raw) {
  * 返回 { groups, scannedFiles }：scannedFiles 供防假绿自检断言
  * 「采集器确实扫到了已知文件」，避免目录结构变化导致扫不到文件而假绿。
  */
-function collectHtmlStrings() {
+function collectHtmlStrings(extraSources = []) {
   const vueFiles = [];
   (function walk(dir) {
     for (const entry of readdirSync(dir)) {
@@ -188,14 +225,15 @@ function collectHtmlStrings() {
         html: m ? m[1] : '',
       };
     }),
+    ...extraSources,
   ];
 
   const groups = [
-    // (?<!:) 排除 Vue 动态绑定 :title= / :placeholder= / :aria-label=
-    { name: 'title', re: /(?<!:)\btitle\s*=\s*"([^"]+)"/g },
-    { name: 'text', re: />([^<>{}]+)</g },
-    { name: 'placeholder', re: /(?<!:)\bplaceholder\s*=\s*"([^"]+)"/g },
-    { name: 'aria-label', re: /(?<!:)\baria-label\s*=\s*"([^"]+)"/g },
+    // 只匹配完整静态属性名：既排除 :title，也排除 :native-title / data-title。
+    { name: 'title', re: /(?<![\w:-])title\s*=\s*"([^"]+)"/g },
+    { name: 'text' },
+    { name: 'placeholder', re: /(?<![\w:-])placeholder\s*=\s*"([^"]+)"/g },
+    { name: 'aria-label', re: /(?<![\w:-])aria-label\s*=\s*"([^"]+)"/g },
   ];
 
   const out = [];
@@ -219,8 +257,11 @@ function collectHtmlStrings() {
         out.push(bucket);
       }
       const items = new Set(bucket.items);
-      for (const m of html.matchAll(re)) {
-        const t = decodeEntities(m[1]).replace(/\s+/g, ' ').trim();
+      const candidates = name === 'text'
+        ? collectTextFragments(html)
+        : [...html.matchAll(re)].map((m) => m[1]);
+      for (const candidate of candidates) {
+        const t = decodeEntities(candidate).replace(/\s+/g, ' ').trim();
         if (isTranslatable(t) && !seen.has(t)) {
           seen.add(t);
           items.add(t);
@@ -359,6 +400,21 @@ test('词典无重复键（重复会让后者静默覆盖前者）', () => {
     else seen.add(m[2]);
   }
   assert.deepEqual(duplicates, [], `词典存在重复键：${duplicates.join(', ')}`);
+});
+
+test('静态采集器忽略 Vue 动态属性代码与后缀 title', () => {
+  const { groups } = collectHtmlStrings([{
+    file: 'vue-dynamic-attribute-fixture',
+    html: '<UiButton :native-title="false" title="Actual tooltip"'
+      + ' :class="{ merged: tick.count > 1, travelled: tick.x <= layout.travelledX }">'
+      + 'Visible label</UiButton>',
+  }]);
+  const titles = groups.find((g) => g.name === 'title').items;
+  const texts = groups.find((g) => g.name === 'text').items;
+  assert.ok(!titles.includes('false'), ':native-title 被误当成原生 title 属性');
+  assert.ok(titles.includes('Actual tooltip'), '真正的静态 title 属性被漏采');
+  assert.ok(!texts.includes('1, travelled: tick.x'), '动态 class 代码被误当成文本');
+  assert.ok(texts.includes('Visible label'), '标签外可见文本被漏采');
 });
 
 test('静态文案 100% 覆盖（同步上游后的覆盖率门槛，Vue SFC 版）', () => {
