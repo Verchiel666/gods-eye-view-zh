@@ -93,7 +93,7 @@
     "prettier": "3.9.6",
     "puppeteer": "^25.16.0",
     "sharp": "^0.35.4",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "vite": "^6.4.6",
     "vite-plugin-cesium": "^1.2.23",
     "ws": "^8.21.0"
