@@ -349,5 +349,8 @@
     "./geo/screenCluster": "./src/geo/screenCluster.js",
     "./layers/wildlife-sightings": "./src/layers/wildlifeSightings/index.js",
     "./layers/wildlife-sightings/source": "./src/layers/wildlifeSightings/source.js"
+  },
+  "overrides": {
+    "glob": "14.0.6"
   }
 }
