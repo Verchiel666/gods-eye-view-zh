@@ -59,17 +59,19 @@ test('icons moved every frame are moved without lists made for the move', async 
   // What a pass that did make the two lists allocates, measured the same
   // way in the same window: the sampler's attribution shifts between V8
   // versions, and a byte count fixed in absolute terms fails on that shift
-  // alone. The upsert is judged against this, not against a number.
+  // alone. The upsert is judged against this, not against a number. The
+  // lists are held until the window closes, so the sampler, which without
+  // `includeObjectsCollectedBy*` sees only what is still alive, sees them.
   const calibration = [];
   function listsMadeForTheMove() {
-    calibration.length = 0;
     calibration.push(new Array(items.length), new Array(items.length));
   }
   const session = new inspector.Session();
   session.connect();
   // Without `includeObjectsCollectedBy*`: on Node 26 they credit the patch
   // pass with 32 B an icon more than it allocates (16 KB a frame against
-  // 80 B without them), the same code reading 0 on Node 24 either way.
+  // 80 B without them, all of it on the pass's own frame), the same code
+  // reading 0 on Node 24 either way.
   await session.post('HeapProfiler.startSampling', {
     samplingInterval: 32,
   });
@@ -80,6 +82,7 @@ test('icons moved every frame are moved without lists made for the move', async 
   }
   const { profile } = await session.post('HeapProfiler.stopSampling');
   session.disconnect();
+  calibration.length = 0;
   // What a pass allocates itself and through the built-ins it calls (frames
   // with no file of their own), the way the sampler credits them; the
   // library it calls is not the pass's.
