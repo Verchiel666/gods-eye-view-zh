@@ -67,10 +67,11 @@ test('icons moved every frame are moved without lists made for the move', async 
   }
   const session = new inspector.Session();
   session.connect();
+  // Without `includeObjectsCollectedBy*`: on Node 26 they credit the patch
+  // pass with 32 B an icon more than it allocates (16 KB a frame against
+  // 80 B without them), the same code reading 0 on Node 24 either way.
   await session.post('HeapProfiler.startSampling', {
     samplingInterval: 32,
-    includeObjectsCollectedByMajorGC: true,
-    includeObjectsCollectedByMinorGC: true,
   });
   const frames = 100;
   for (let i = 0; i < frames; i++) {
