@@ -133,8 +133,10 @@ const meta = () =>
       </p>
       <ul v-if="item.others.length" class="news-card__others">
         <li v-for="other in item.others" :key="other.url">
-          <span class="news-card__side ui-mono">{{ other.side }}</span
-          ><a :href="other.url" target="_blank" rel="noopener noreferrer"
+          <span class="news-card__side ui-mono">{{ other.side }}</span><a
+            :href="other.url"
+            target="_blank"
+            rel="noopener noreferrer"
             >{{ other.publisher }}: {{ other.title }}</a
           >
         </li>

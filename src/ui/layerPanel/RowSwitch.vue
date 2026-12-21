@@ -25,8 +25,7 @@ const activeId = (segmented) =>
     v-if="segmented.label"
     class="data-toggle-segmented-label"
     :data-segmented-caption-for="segmented.id"
-    >{{ segmented.label }}</span
-  ><UiSegmented
+    >{{ segmented.label }}</span><UiSegmented
     class="data-toggle-segmented"
     :data-segmented-id="segmented.id"
     :model-value="activeId(segmented)"
