@@ -359,8 +359,7 @@ watch([k, page], () => nextTick(sizeCard));
               :aria-current="i === k ? 'step' : undefined"
               @click="goChapter(i)"
             >
-              <span class="n">{{ i + 1 }}</span
-              ><span
+              <span class="n">{{ i + 1 }}</span><span
                 ><b>{{ chTitle(c) }}</b></span
               >
             </button>
@@ -515,8 +514,7 @@ watch([k, page], () => nextTick(sizeCard));
           </div>
 
           <div id="ovClock" class="ov ov-clock">
-            <b>{{ clock.big }}</b
-            ><span>{{ t(clock.small) }}</span>
+            <b>{{ clock.big }}</b><span>{{ t(clock.small) }}</span>
             <span class="pos"
               >{{ posText.pos }}<i>{{ posText.alt }}</i></span
             >

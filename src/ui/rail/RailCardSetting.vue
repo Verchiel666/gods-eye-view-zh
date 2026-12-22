@@ -87,8 +87,9 @@ function onChange(event) {
 </script>
 
 <template>
-  <span class="rail-card-setting-label panel-title">{{ setting.label }}</span
-  ><div class="rail-card-chips" role="group" :aria-label="setting.label"
+  <span class="rail-card-setting-label panel-title">{{
+    setting.label
+  }}</span><div class="rail-card-chips" role="group" :aria-label="setting.label"
     ><RailChips :chips="setting.chips" :on-select="dispatch" /></div
   ><div class="rail-card-setting-range-row" :hidden="!range"
     ><template v-if="range"
